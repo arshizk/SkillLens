@@ -1,101 +1,101 @@
 type,phrase,esco_label,matched_label,score,correct
-Skill,analysis of functional requirements,analyse business requirements,business requirements analysis,0.726,
-Skill,troubleshooting complex systems problems,solve ICT system problems,diagnose system problems,0.731,
-Knowledge,kafka releases,KDevelop,kdevelop platform,0.299,
-Skill,communication of basic technical information to a non-technical audience,apply technical communication skills,application of technical communication skills,0.694,
-Skill,interpreting and applying federal it regulations or frameworks,interpret law,interpret regulations,0.649,
-Knowledge,communications flow,communication principles,communication principle,0.657,
-Knowledge,data migration,migration,migration paradigms,0.65,
-Skill,"provides technical advice , status , risk , and decision-support information",provide technical expertise,provide technical expertise,0.587,
-Skill,ensure seamless application deployment,deploy cloud resource,deployment and provisioning,0.645,
-Knowledge,emergency management training,emergency psychology,emergency psychology,0.68,
-Skill,assist supported commands,create cooperation modalities,create assistance modalities,0.535,
-Skill,exercising as the delegated authority of a first line supervisor,supervise work,directing subordinates,0.62,
-Knowledge,continuous monitoring,quality assurance procedures,monitoring procedures,0.749,
-Skill,"support data validation , testing , deployment , and post-implementation activities",test pharmaceutical process,using validation engineering,0.619,
-Skill,directs rapid service restoration for critical network / system outages,implement ICT recovery system,disaster recovery,0.604,
-Knowledge,promotion,sales argumentation,sales promotions,0.653,
-Knowledge,ci,integrated circuits,ic,0.664,
-Knowledge,directtrust technical and policy requirements,security regulations,security requirements,0.497,
-Skill,creating plans of actions and milestones ( poam's,manage game management plans,game management plans writing,0.64,
-Skill,"coordinate information management education and training for operations , exercises , and contingency operations",instruct in military duties,educate in military activities and operational practices,0.744,
-Knowledge,data backup and recovery processes,system backup best practice,system backup best practice,0.626,
-Knowledge,security policy,security regulations,security regulations,0.746,
-Knowledge,e-government,electronic business,e-business,0.591,
-Skill,ensuring cryptographic integrity,ensure the integrity of mail,ensure the integrity of mail,0.624,
-Skill,coordinating and managing the overall service provided to a customer end-to-end,manage customer service,managing customer service,0.778,
-Knowledge,contracts,contract law,contract laws,0.677,
-Skill,providing direction and supervision over work performed,supervise work,supervision of work,0.868,
-Skill,"establishing governance , oversight , and risk-management processes",apply risk management processes,adopting risk management processes,0.676,
-Knowledge,human oversight,personnel management,personnel oversight,0.773,
-Skill,"troubleshooting applications , cloud services",respond to incidents in cloud,troubleshoot issues in cloud systems,0.847,
-Knowledge,remote support,customer service,customer support,0.53,
-Skill,improve support processes and user guidance,provide online help,offer ict-based user support,0.694,
-Skill,implements rules to,draft legislation,develop rules,0.805,
-Skill,exercising control over nonsupervisory employees,protect employee rights,safeguard employee rights,0.672,
-Skill,troubleshooting complex network outages,implement ICT network diagnostic tools,use network diagnostics tools,0.592,
-Knowledge,critical infrastructure,ICT infrastructure,ict infrastructure,0.587,
-Skill,evaluating technical requirements,interpret technical requirements,solve technical requirements,0.847,
-Skill,"extract , manipulate , and analyze massive datasets",analyse large-scale data in healthcare,analyze large-scale data in healthcare,0.608,
-Skill,complex it systems analysis and application software,analyse information systems,analyze information systems,0.652,
-Knowledge,complex technology,primitive technology,primitive technologies,0.613,
-Knowledge,red hat,motion capture,mo-cap,0.452,
-Knowledge,college-level,university procedures,university approaches,0.469,
-Skill,ensuring web applications are compliant,establish site security routines,implementing site security routines,0.566,
-Skill,"resolve connectivity , compatibility , reliability , security , and related issues",provide technical expertise,provide technical expertise,0.583,
-Knowledge,infrastructure as a service,service-oriented modelling,software as a service,0.659,
-Knowledge,voice and video network integration,video conferencing tool,video conferencing tool,0.588,
-Skill,coordinate the development and management of data science and,establish data processes,develop data processes,0.613,
-Knowledge,it organizational performance management,results-based management,performance-based management,0.676,
-Skill,"ensure the rigorous application of information security / information assurance policies , principles , and practices",apply information security policies,apply information security policies,0.802,
-Knowledge,graphic,graphic design,graphic designs,0.573,
-Skill,evaluates and assesses vulnerabilities of classified network and application server hardware,identify ICT system weaknesses,identify cyber infrastructure vulnerabilities,0.565,
-Skill,adjusting,adapt to change,adjust to change,0.678,
-Skill,establish stakeholder roadmaps,manage relationships with stakeholders,enhance stakeholder relationships,0.714,
-Skill,provides general oversight and operational management for the printers and print servers,operate printing machinery,operating printing machinery,0.652,
-Skill,maintain liaison with industry and other activities,liaise with industrial professionals,liaison with industry professionals,0.813,
-Knowledge,network management utilities,network management system tools,network management system tools,0.938,
-Knowledge,estimating,financial forecasting,financial estimating,0.64,
-Skill,execution,ensure sentence execution,establish sentence execution,0.644,
-Skill,evaluates commercial applications,use IT systems for commercial purposes,apply it systems for commercial purposes,0.636,
-Skill,initiating process improvements for performance gaps,identify process improvements,identify process improvements,0.706,
-Knowledge,oig audio visual,audiovisual products,audio-visual product,0.621,
-Skill,authorizing and processing network access requests for personnel,enable access to services,provide access to services,0.552,
-Knowledge,enterprise cybersecurity requirements,ICT security standards,cyber security compliances,0.694,
-Skill,ensuring adherence to dod information security instructions and directives,manage IT security compliances,ensure compliance with information security regulations,0.718,
-Skill,meet changing needs,adapt to change,adapt to changes,0.722,
-Knowledge,cryptographic systems,ICT encryption,asymmetric cryptography,0.627,
-Skill,establishing and implementing the cyber security program for all systems,implement ICT security policies,implement computer network security policies,0.649,
-Knowledge,coordination mechanisms,military logistics,martial coordination,0.55,
-Skill,implement continuous monitoring actions,monitor operations in the leather industry,monitor operations,0.664,
-Knowledge,predictive analysis,similitude,prediction,0.637,
-Skill,develops policies,monitor legislation developments,oversee policies development,0.746,
-Skill,maintain and service ongoing operations of all fmwr information,use computerised maintenance management systems,follow up maintenance work through use of cmms,0.52,
-Skill,ensure information assets are protected,apply information security policies,protect information,0.745,
-Skill,coordinating with information system security managers,manage system security,manage information security,0.777,
-Skill,planning and implementing new operational programs,coordinate operational activities,sustain operational activities,0.704,
-Skill,"advise executives and hr directors on data interpretation , systemic trends",manage human resources,manage hr,0.55,
-Skill,"develop , review , and deliver certification artifacts",monitor airworthiness certifications,ensure correct execution of airworthiness certification processes,0.626,
-Skill,"supports and monitors the development of support agreements , memorandums of agreements",consult technical resources,consider technological support mechanisms,0.608,
-Skill,design concepts of employment,develop occupational classification systems,develop employment classification systems,0.652,
-Skill,assessing and conducting security reviews,investigate security issues,scrutinize security issues,0.776,
-Skill,accepts contract deliverables,negotiate logistics services,agree arrangements for goods transportation services,0.581,
-Knowledge,snomed-ct,diagnostic radiology,diagnostic radiology,0.569,
-Skill,problem-resolution,solve problems,resolve problems,0.757,
-Knowledge,network configuration management methods,network management system tools,network management system tools,0.756,
-Skill,manages major communications programs,manage communications with food industry governmental bodies,oversee communications,0.749,
-Skill,"plans , organizes , and oversees",plan,implement planning,0.647,
-Knowledge,service models,service-oriented modelling,service oriented models,0.806,
-Knowledge,desktop,computer equipment,computer devices,0.57,
-Skill,evaluating budget and financial systems and requirements of a complex program,monitor programming finances,monitor finances of programs,0.666,
-Skill,accommodating disabled employees,support employability of people with disabilities,assist people with disabilities in the work environment,0.829,
-Skill,ensure acquisitions are successfully executed within project schedules,ensure compliance with construction project deadline,ensure compliance with construction project deadlines,0.638,
-Skill,"develops it program policies , procedures , and practices for systems",apply information security policies,information security policy,0.588,
-Skill,se,stack goods,stack freight,0.413,
-Skill,and tools,supply machine with appropriate tools,furnish necessary items tools for production purposes,0.595,
-Skill,"negotiate , prioritize , and align competing bureau technology requirements",satisfy technical requirements,comply with technical requirements,0.632,
-Skill,department's,manage university department,manages university department,0.57,
-Knowledge,virtual machines,operating systems,vms,0.888,
-Skill,identify and remedy issues in program development,develop program ideas,developing program ideas,0.66,
-Knowledge,data preparation,data analytics,data anlysis,0.766,
-Knowledge,group policy,organisational policies,organisational policies,0.631,
+Skill,analysis of functional requirements,analyse business requirements,business requirements analysis,0.726,partly
+Skill,troubleshooting complex systems problems,solve ICT system problems,diagnose system problems,0.731,yes
+Knowledge,kafka releases,KDevelop,kdevelop platform,0.299,no
+Skill,communication of basic technical information to a non-technical audience,apply technical communication skills,application of technical communication skills,0.694,yes
+Skill,interpreting and applying federal it regulations or frameworks,interpret law,interpret regulations,0.649,partly
+Knowledge,communications flow,communication principles,communication principle,0.657,partly
+Knowledge,data migration,migration,migration paradigms,0.65,partly
+Skill,"provides technical advice , status , risk , and decision-support information",provide technical expertise,provide technical expertise,0.587,yes
+Skill,ensure seamless application deployment,deploy cloud resource,deployment and provisioning,0.645,partly
+Knowledge,emergency management training,emergency psychology,emergency psychology,0.68,no
+Skill,assist supported commands,create cooperation modalities,create assistance modalities,0.535,no
+Skill,exercising as the delegated authority of a first line supervisor,supervise work,directing subordinates,0.62,yes
+Knowledge,continuous monitoring,quality assurance procedures,monitoring procedures,0.749,no
+Skill,"support data validation , testing , deployment , and post-implementation activities",test pharmaceutical process,using validation engineering,0.619,no
+Skill,directs rapid service restoration for critical network / system outages,implement ICT recovery system,disaster recovery,0.604,yes
+Knowledge,promotion,sales argumentation,sales promotions,0.653,no
+Knowledge,ci,integrated circuits,ic,0.664,no
+Knowledge,directtrust technical and policy requirements,security regulations,security requirements,0.497,partly
+Skill,creating plans of actions and milestones ( poam's,manage game management plans,game management plans writing,0.64,no
+Skill,"coordinate information management education and training for operations , exercises , and contingency operations",instruct in military duties,educate in military activities and operational practices,0.744,no
+Knowledge,data backup and recovery processes,system backup best practice,system backup best practice,0.626,yes
+Knowledge,security policy,security regulations,security regulations,0.746,partly
+Knowledge,e-government,electronic business,e-business,0.591,partly
+Skill,ensuring cryptographic integrity,ensure the integrity of mail,ensure the integrity of mail,0.624,no
+Skill,coordinating and managing the overall service provided to a customer end-to-end,manage customer service,managing customer service,0.778,yes
+Knowledge,contracts,contract law,contract laws,0.677,partly
+Skill,providing direction and supervision over work performed,supervise work,supervision of work,0.868,yes
+Skill,"establishing governance , oversight , and risk-management processes",apply risk management processes,adopting risk management processes,0.676,yes
+Knowledge,human oversight,personnel management,personnel oversight,0.773,partly
+Skill,"troubleshooting applications , cloud services",respond to incidents in cloud,troubleshoot issues in cloud systems,0.847,yes
+Knowledge,remote support,customer service,customer support,0.53,partly
+Skill,improve support processes and user guidance,provide online help,offer ict-based user support,0.694,partly
+Skill,implements rules to,draft legislation,develop rules,0.805,no
+Skill,exercising control over nonsupervisory employees,protect employee rights,safeguard employee rights,0.672,no
+Skill,troubleshooting complex network outages,implement ICT network diagnostic tools,use network diagnostics tools,0.592,partly
+Knowledge,critical infrastructure,ICT infrastructure,ict infrastructure,0.587,partly
+Skill,evaluating technical requirements,interpret technical requirements,solve technical requirements,0.847,yes
+Skill,"extract , manipulate , and analyze massive datasets",analyse large-scale data in healthcare,analyze large-scale data in healthcare,0.608,partly
+Skill,complex it systems analysis and application software,analyse information systems,analyze information systems,0.652,yes
+Knowledge,complex technology,primitive technology,primitive technologies,0.613,no
+Knowledge,red hat,motion capture,mo-cap,0.452,no
+Knowledge,college-level,university procedures,university approaches,0.469,no
+Skill,ensuring web applications are compliant,establish site security routines,implementing site security routines,0.566,no
+Skill,"resolve connectivity , compatibility , reliability , security , and related issues",provide technical expertise,provide technical expertise,0.583,partly
+Knowledge,infrastructure as a service,service-oriented modelling,software as a service,0.659,partly
+Knowledge,voice and video network integration,video conferencing tool,video conferencing tool,0.588,partly
+Skill,coordinate the development and management of data science and,establish data processes,develop data processes,0.613,partly
+Knowledge,it organizational performance management,results-based management,performance-based management,0.676,partly
+Skill,"ensure the rigorous application of information security / information assurance policies , principles , and practices",apply information security policies,apply information security policies,0.802,yes
+Knowledge,graphic,graphic design,graphic designs,0.573,partly
+Skill,evaluates and assesses vulnerabilities of classified network and application server hardware,identify ICT system weaknesses,identify cyber infrastructure vulnerabilities,0.565,yes
+Skill,adjusting,adapt to change,adjust to change,0.678,no
+Skill,establish stakeholder roadmaps,manage relationships with stakeholders,enhance stakeholder relationships,0.714,partly
+Skill,provides general oversight and operational management for the printers and print servers,operate printing machinery,operating printing machinery,0.652,no
+Skill,maintain liaison with industry and other activities,liaise with industrial professionals,liaison with industry professionals,0.813,yes
+Knowledge,network management utilities,network management system tools,network management system tools,0.938,yes
+Knowledge,estimating,financial forecasting,financial estimating,0.64,partly
+Skill,execution,ensure sentence execution,establish sentence execution,0.644,no
+Skill,evaluates commercial applications,use IT systems for commercial purposes,apply it systems for commercial purposes,0.636,partly
+Skill,initiating process improvements for performance gaps,identify process improvements,identify process improvements,0.706,yes
+Knowledge,oig audio visual,audiovisual products,audio-visual product,0.621,partly
+Skill,authorizing and processing network access requests for personnel,enable access to services,provide access to services,0.552,partly
+Knowledge,enterprise cybersecurity requirements,ICT security standards,cyber security compliances,0.694,yes
+Skill,ensuring adherence to dod information security instructions and directives,manage IT security compliances,ensure compliance with information security regulations,0.718,yes
+Skill,meet changing needs,adapt to change,adapt to changes,0.722,yes
+Knowledge,cryptographic systems,ICT encryption,asymmetric cryptography,0.627,yes
+Skill,establishing and implementing the cyber security program for all systems,implement ICT security policies,implement computer network security policies,0.649,yes
+Knowledge,coordination mechanisms,military logistics,martial coordination,0.55,no
+Skill,implement continuous monitoring actions,monitor operations in the leather industry,monitor operations,0.664,no
+Knowledge,predictive analysis,similitude,prediction,0.637,no
+Skill,develops policies,monitor legislation developments,oversee policies development,0.746,no
+Skill,maintain and service ongoing operations of all fmwr information,use computerised maintenance management systems,follow up maintenance work through use of cmms,0.52,no
+Skill,ensure information assets are protected,apply information security policies,protect information,0.745,yes
+Skill,coordinating with information system security managers,manage system security,manage information security,0.777,partly
+Skill,planning and implementing new operational programs,coordinate operational activities,sustain operational activities,0.704,partly
+Skill,"advise executives and hr directors on data interpretation , systemic trends",manage human resources,manage hr,0.55,no
+Skill,"develop , review , and deliver certification artifacts",monitor airworthiness certifications,ensure correct execution of airworthiness certification processes,0.626,no
+Skill,"supports and monitors the development of support agreements , memorandums of agreements",consult technical resources,consider technological support mechanisms,0.608,no
+Skill,design concepts of employment,develop occupational classification systems,develop employment classification systems,0.652,no
+Skill,assessing and conducting security reviews,investigate security issues,scrutinize security issues,0.776,yes
+Skill,accepts contract deliverables,negotiate logistics services,agree arrangements for goods transportation services,0.581,no
+Knowledge,snomed-ct,diagnostic radiology,diagnostic radiology,0.569,no
+Skill,problem-resolution,solve problems,resolve problems,0.757,yes
+Knowledge,network configuration management methods,network management system tools,network management system tools,0.756,partly
+Skill,manages major communications programs,manage communications with food industry governmental bodies,oversee communications,0.749,no
+Skill,"plans , organizes , and oversees",plan,implement planning,0.647,partly
+Knowledge,service models,service-oriented modelling,service oriented models,0.806,partly
+Knowledge,desktop,computer equipment,computer devices,0.57,partly
+Skill,evaluating budget and financial systems and requirements of a complex program,monitor programming finances,monitor finances of programs,0.666,partly
+Skill,accommodating disabled employees,support employability of people with disabilities,assist people with disabilities in the work environment,0.829,yes
+Skill,ensure acquisitions are successfully executed within project schedules,ensure compliance with construction project deadline,ensure compliance with construction project deadlines,0.638,no
+Skill,"develops it program policies , procedures , and practices for systems",apply information security policies,information security policy,0.588,partly
+Skill,se,stack goods,stack freight,0.413,no
+Skill,and tools,supply machine with appropriate tools,furnish necessary items tools for production purposes,0.595,no
+Skill,"negotiate , prioritize , and align competing bureau technology requirements",satisfy technical requirements,comply with technical requirements,0.632,partly
+Skill,department's,manage university department,manages university department,0.57,no
+Knowledge,virtual machines,operating systems,vms,0.888,partly
+Skill,identify and remedy issues in program development,develop program ideas,developing program ideas,0.66,no
+Knowledge,data preparation,data analytics,data anlysis,0.766,partly
+Knowledge,group policy,organisational policies,organisational policies,0.631,no
