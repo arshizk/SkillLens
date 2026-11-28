@@ -1,4 +1,4 @@
-from skilllens.demand import GROUPS, posting_skills, series_group, share_ci, top_skills, unlinked_phrases
+from skilllens.demand import GROUPS, is_linked, posting_skills, series_group, share_ci, top_skills, unlinked_phrases
 
 
 def _p(series, spans):
@@ -38,3 +38,9 @@ def test_unlinked_and_ci():
     assert unlinked_phrases(POSTINGS, 0.6)["crunch numbers"] == 1
     lo, hi = share_ci([1, 0, 1, 1, 0, 1, 1, 0, 1, 1])
     assert 0 <= lo <= 0.7 <= hi <= 1
+
+
+def test_one_word_phrases_need_a_closer_match():
+    assert not is_linked({"norm": "engineering", "esco_label": "mechanical engineering", "score": 0.76}, 0.75)
+    assert is_linked({"norm": "python", "esco_label": "Python", "score": 1.0}, 0.75)
+    assert is_linked({"norm": "solve problems", "esco_label": "solve problems", "score": 0.76}, 0.75)

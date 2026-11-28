@@ -11,6 +11,16 @@ from collections import Counter
 
 DATA_SERIES = {"1515", "1530", "1550", "1560"}
 GROUPS = ("IT Management (2210)", "Data & analytics (1515, 1530, 1550, 1560)", "Other series")
+# One-word phrases ("management", "engineering", "systems") are vague, and the linker tends to push
+# them onto a too-specific ESCO concept, so they must match much more closely to count.
+TAU_SINGLE = 0.85
+
+
+def is_linked(span: dict, tau: float, tau_single: float = TAU_SINGLE) -> bool:
+    """True when the span's ESCO link is strong enough to count."""
+    norm = span.get("norm") or span.get("text", "")
+    need = tau_single if " " not in norm.strip() else tau
+    return bool(span.get("esco_label")) and span.get("score", 0) >= need
 
 
 def series_group(code: str) -> str:
@@ -27,7 +37,7 @@ def posting_skills(posting: dict, tau: float, label: str | None = None) -> set[s
     return {
         s["esco_label"]
         for s in posting.get("spans", [])
-        if s.get("score", 0) >= tau and s.get("esco_label") and (label is None or s.get("label") == label)
+        if is_linked(s, tau) and (label is None or s.get("label") == label)
     }
 
 
@@ -35,7 +45,7 @@ def unlinked_phrases(postings: list[dict], tau: float) -> Counter:
     """Phrases the model found but could not link: shows gaps in ESCO or in the linker."""
     c: Counter = Counter()
     for p in postings:
-        c.update({s.get("norm") or s["text"].lower() for s in p.get("spans", []) if s.get("score", 0) < tau})
+        c.update({s.get("norm") or s["text"].lower() for s in p.get("spans", []) if not is_linked(s, tau)})
     return c
 
 

@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from skilllens.demand import GROUPS, series_group, top_skills, unlinked_phrases  # noqa: E402
+from skilllens.demand import GROUPS, TAU_SINGLE, is_linked, series_group, top_skills, unlinked_phrases  # noqa: E402
 
 
 def table(rows: list[dict], ci: bool = False) -> list[str]:
@@ -40,12 +40,14 @@ def main() -> None:
     tau = float(meta.get("tau", 0.6))
 
     spans = [s for p in postings for s in p.get("spans", [])]
-    linked = sum(1 for s in spans if s.get("score", 0) >= tau)
+    linked = sum(1 for s in spans if is_linked(s, tau))
     out = ["# Skill demand in US federal data and IT postings", "",
            f"- Postings: {len(postings):,}; extracted phrases: {len(spans):,} "
            f"({len(spans) / max(len(postings), 1):.1f} per posting)",
-           f"- Linked to ESCO at cosine >= {tau}: {linked:,} ({linked / max(len(spans), 1):.0%})",
+           f"- Linked to ESCO at cosine >= {tau} (one-word phrases >= {TAU_SINGLE}): {linked:,} ({linked / max(len(spans), 1):.0%})",
            f"- Model: {meta.get('model', '?')}; linker: {meta.get('embed_model', '?')}",
+           f"- Removed before linking: {meta.get('dropped_template_spans', 0):,} spans in {meta.get('template_sentences', 0)} "
+           f"template sentences (repeated in >= {meta.get('template_share', 0):.0%} of postings)",
            "- Share = postings that mention the skill at least once.", ""]
 
     for label, title in (("Skill", "Top skills (things people do)"), ("Knowledge", "Top knowledge (things people know)")):

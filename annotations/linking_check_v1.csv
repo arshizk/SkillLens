@@ -1,0 +1,101 @@
+phrase,esco_label,matched_label,score,correct
+parallel processing,use concurrent programming,parallel computing,0.852,yes
+builds consensus among cross-functional stakeholders,negotiate with stakeholders,collaborate with stakeholders,0.753,partly
+"advising leadership on security risks , requirements , and strategic improvements",advice on security risk management,advising on security risk management,0.813,yes
+psychometrics,evaluate psychological health measures,assess psychological measures,0.637,partly
+"develops it program policies , procedures , and practices for systems",apply system organisational policies,apply system organisational policies,0.637,partly
+"develop , implement , and maintain rmf program procedures , guidance , templates",software frameworks,software engineering frameworks,0.514,no
+deliver measurable mission and business value,define measurable marketing objectives,establish measurable marketing objectives,0.664,no
+communicate factual and procedural information clearly,report facts,communicate facts,0.653,yes
+providing strategic leadership and oversight of the enterprise cybersecurity,manage the security team,oversee the security team,0.662,partly
+bargaining unit position,negotiate compromises,bargaining,0.742,no
+posture database administration,adopt a relaxed posture,adopting a relaxed posture,0.635,no
+"providing timely , accurate , and relevant scanning",prepare documents for scanning,ready documents for scanning,0.711,no
+testing best practices,test safety strategies,test safety strategies,0.712,no
+manage current and future operations,operations management,operations management,0.706,yes
+assist with accreditation documentation,authenticate documents,verify documentation,0.584,no
+monitoring product certification decisions,verify product specifications,certify product specifications,0.698,partly
+hunts for and illuminates advanced persistent threats in,identify security threats,diagnose safeguarding threats,0.605,yes
+air traffic,air traffic management,air traffic management,0.844,yes
+agile software development / acquisition,Agile development,agile software development,0.893,yes
+audit,audit techniques,audit techniques,0.862,yes
+"define , develop , implement , and enforce policies",develop organisational policies,develop policies for organisation,0.736,yes
+"design scalable , secure architectures",hardware architectures,hardware architectures,0.583,no
+lead detection engineering,lead inspections,lead inspection processes,0.734,no
+network integration,network engineering,network engineering,0.667,partly
+advising senior management on security posture,advise on strengthening security,advising on strengthening security,0.789,yes
+managing the division's budget and contracts,manage budgets,manage operational budget,0.664,yes
+"customary approaches , techniques",good manufacturing practices,best practice techniques,0.667,no
+provides advice and guidance on a wide range and variety of complex it issues,provide ICT consulting advice,provide it consulting advice,0.652,yes
+performed optimization tasks,task algorithmisation,task algorithmisation,0.663,no
+promote security awareness and adoption of security best practices,advise on strengthening security,make recommendations on strengthening security,0.7,partly
+manage appropriated funds,manage government funding,manage government funding,0.72,yes
+higher degree,refractive power,degree of refractive power,0.421,no
+defines current and future business environments,forecast future levels of business,forecast future levels of business,0.599,partly
+implements corporate policy,organisational policies,corporate policies,0.88,yes
+monitoring call volumes,measure call quality,measure call quality,0.619,no
+"develops work plans , program logic , special instructions , and detailed flow charts",create project specifications,produce detailed specifications for projects,0.679,partly
+serve as assistants to higher grade level scientists,assist scientific research,scientific research assisting,0.547,yes
+supporting the design and implementation of user experiences,use methodologies for user-centered design,apply approaches for user-centered design,0.643,yes
+accreditation,manage quality,attend to quality,0.535,no
+refresh planning,refurbish facilities,refresh facilities,0.648,no
+select and / or develop a system design to,apply systemic design thinking,use system design,0.784,partly
+conducting security risk assessments,assessment of risks and threats,techniques for assessment of risks and threats,0.752,yes
+programmatic or management information,attend to detail,manage details,0.632,no
+hyperparameter tuning,tuning techniques,tuning procedures,0.68,no
+ensures the storage architecture,types of storage facilities,functions of storage facilities,0.689,no
+develops strategies to,provide improvement strategies,provide strategies to improve,0.786,partly
+conduct performance reviews,conduct performance measurement,conduct performance measures,0.787,partly
+dcise,digital camera sensors,ccd,0.444,no
+reportal,report facts,report,0.728,no
+ensures data is,ensure information privacy,ensure data privacy,0.708,no
+bamboo,sand wood,sand wood,0.535,no
+attending to detail.2,attend to detail,attending to details,0.805,yes
+execute projects and / or studies within,manage research and development projects,supervise research and development projects,0.692,partly
+automated defect classification,detect product defects,detect product defects,0.633,partly
+establish priorities that align enterprise data and si capabilities,business analysis,enterprise analysis,0.587,no
+structured and,ICT project management methodologies,structured methodology,0.757,no
+ensuring consistent oversight of theater network bandwidth and connections,analyse network bandwidth requirements,assess network bandwidth requirements,0.61,partly
+network security methodologies,security engineering,network security engineering,0.731,yes
+"developing scalable , multi-threaded",use threading techniques,utilize threading techniques,0.672,yes
+senior technical authority,maintain technical equipment,overseeing technical equipment,0.648,no
+analyzes advanced research techniques and science-based analytical methods,analytical chemistry,methods of analytical chemistry,0.636,yes
+"providing customer support services , training , and assistance on a variety of",assist customers,assisting customers,0.777,no
+industry standards,define manufacturing quality criteria,manufacturing standards setting,0.831,no
+maintaining business and system architectures,architectural conservation,architectural maintenance,0.688,no
+"clearly and effectively discuss and present program objectives , managerial tasks , and technical information",project management,fundamentals of programme management,0.608,no
+user provisioning,deploy cloud resource,deployment and provisioning,0.683,partly
+evolving security requirements,security regulations,security requirements,0.809,yes
+assess information technology ( it ) risks,identify ICT security risks,identify ict security risks,0.74,yes
+manages it activities,coordinate technological activities,coordinate it activities,0.7,partly
+dissemination of geographic data,use geographic information systems,use geographic information systems,0.706,no
+siprnet,gemstones,gemstones,0.532,partly
+organize planning sessions,plan,plan activities,0.711,no
+operating guides,follow written instructions,follow guidebook,0.641,yes
+technical requirements,interpret technical requirements,explain technical requirements,0.94,no
+support scalable training,periodisation,training optimization,0.605,no
+"establishes principles , frameworks , decision criteria , validation requirements , and technical standards",interpret technical requirements,decipher technical requirements,0.65,no
+milestone review preparation,adapt production levels,review production levels,0.598,no
+"create reusable , tested , and well-documented code",manage findable accessible interoperable and reusable data,ensure data reusability,0.587,no
+protection,protect game,game protecting,0.733,no
+applying experimental theories,experimental psychology,experimental psychology,0.653,no
+analyzes lan utilization statistics,analyse network configuration and performance,analyse network configuration and performance,0.639,yes
+physics,physics,physics,1.0,yes
+"deploying configuring , and managing tactical assault kit ( tak ) servers",manage troop deployment,manage troop deployment,0.575,no
+resolves,solve problems,resolve problems,0.689,partly
+"directs , manages , and evaluates the work to be accomplished",supervise work,supervision of work,0.616,yes
+assess requirements,analyse business requirements,analyse business requirements,0.715,partly
+support business processes and collaboration,business processes,business processes,0.766,yes
+"design tools , methods , and techniques",software design methodologies,software design techniques,0.695,partly
+supporting development and deployment,solution deployment,solution deployment,0.748,yes
+bachelor's or,education administration,education administration,0.423,no
+execute standard security configuration baselines,establish site security routines,site security routine implementing,0.564,no
+develops supportive component target architectures,research equipment needs,component needs research,0.621,no
+improve the efficiency and effectiveness of human capital efforts,identify necessary human resources,determine necessary human resources,0.531,partly
+"overseeing the capital planning , investment control , and total cost of ownership metrics",make investment decisions,make investment decisions,0.547,partly
+software interfaces,design application interfaces,design application interfaces,0.791,yes
+establishing priorities,manage time,set priorities,0.912,yes
+conducts risk and vulnerability assessments of dod information systems,ICT network security risks,information systems security risks,0.654,yes
+evaluates and ensures that existing and potential communication infrastructure requirements are identified,communications sector policies,communications sector guidelines,0.664,no
+environment simulations,synthetic natural environment,natural environment simulation,0.839,no
+data modernization,data engineering,data engineering,0.673,partly
