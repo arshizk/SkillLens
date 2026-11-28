@@ -8,7 +8,7 @@ Data Science Capstone Project · Winter 2026/2027
 
 ![tests](https://github.com/arshizk/SkillLens/actions/workflows/tests.yml/badge.svg)
 
-> **Status:** Sprint 3 (23 Nov – 6 Dec 2026). Baseline, BERT and JobSpanBERT compared on SkillSpan; 431 USAJOBS postings collected. Now: extraction on USAJOBS and ESCO linking (core MVP, 6 Dec).
+> **Status:** core MVP working (Sprint 3, 28 Nov 2026). JobSpanBERT extracts skills from 431 live USAJOBS postings, links them to ESCO, and produces a skill-demand report. Next (Sprint 4): LLM comparison, own labelled postings, API and dashboard.
 
 ## What this project does
 
@@ -49,7 +49,7 @@ Only real, publicly available data is used. No Kaggle or synthetic datasets. Dat
 | --- | --- | --- |
 | 0 | Oct 2026 | Proposal approved, repository and project plan set up |
 | 1–2 | 26 Oct – 22 Nov | SkillSpan download and exploration ([report](reports/eda_skillspan.md)), span-level evaluation (strict and partial F1), dictionary baseline B0 ([results](reports/baseline_dev.md)), unit tests |
-| 3 | 23 Nov – 6 Dec | BERT and JobSpanBERT fine-tuned on Colab ([B1](reports/results_bert-base-cased_dev.json), [M1](reports/results_jobspanbert-base-cased_dev.json)); USAJOBS collector and cleaner ([summary](reports/usajobs_summary.md)); in progress: extraction on USAJOBS, ESCO linking, first skill-demand table (core MVP) |
+| 3 | 23 Nov – 6 Dec | BERT and JobSpanBERT fine-tuned on Colab ([B1](reports/results_bert-base-cased_dev.json), [M1](reports/results_jobspanbert-base-cased_dev.json)); USAJOBS collector and cleaner ([summary](reports/usajobs_summary.md)); JobSpanBERT run on all USAJOBS postings with ESCO linking and the first [skill-demand report](reports/skill_demand.md) (core MVP) |
 
 ## Current results (SkillSpan dev set)
 
@@ -62,6 +62,24 @@ Only real, publicly available data is used. No Kaggle or synthetic datasets. Dat
 Single run each (seed 42, 3 epochs). JobSpanBERT, pre-trained on job postings, is best and is used for the USAJOBS extraction.
 
 The dictionary finds short knowledge terms ("python", "docker") reasonably well but finds under 10% of skills. Skills are longer (4.4 tokens on average vs 1.8 for knowledge) and phrased differently each time. This is the gap the fine-tuned encoders have to close.
+
+## First skill-demand results (USAJOBS, 24 Nov 2026)
+
+![Most requested ESCO skills](reports/skill_demand_top.png)
+
+- 431 postings, 28,883 extracted phrases. Before linking, 4,351 phrases in 49 standard template sentences (repeated in at least 5% of postings) are removed.
+- **Data & analytics roles (45 postings):** statistics 89%, mathematics 82%, computer science 49%, data science 36%, machine learning 27%.
+- **IT Management roles (364 postings):** computer technology 52%, cyber security 37%, then planning, troubleshooting, customer service and risk management.
+- Full tables with 95% bootstrap intervals: [reports/skill_demand.md](reports/skill_demand.md).
+
+**ESCO linking quality** (first manual check of 100 random links each, [v1](annotations/linking_check_v1.csv), [v2](annotations/linking_check.csv)):
+
+| Linker | Links accepted | Fully right | Right or partly right |
+| --- | --- | --- | --- |
+| v1: MiniLM, cosine 0.60 | 82 of 100 | 38% | 62% |
+| v2: mpnet, same type only, cosine 0.75 (one-word 0.85) | 16 of 100 | 56% | 94% |
+
+v2 trades coverage (24% of phrases linked) for precision; 16 accepted links is a small sample, so these are first estimates.
 
 ## Approach
 
