@@ -103,6 +103,22 @@ python scripts/run_baseline.py         # dictionary baseline -> reports/baseline
 python -m pytest                       # unit tests
 ```
 
+Skill-demand database, API and dashboard (after the Colab extraction, see below):
+
+```bash
+python scripts/build_db.py                         # data/skilllens.sqlite from the extraction output
+streamlit run dashboard/app.py                     # dashboard at http://localhost:8501
+uvicorn skilllens.api:app --app-dir src --reload   # API, interactive docs at http://127.0.0.1:8000/docs
+```
+
+| API endpoint | What it returns |
+| --- | --- |
+| `GET /summary` | Postings, phrases, share linked to ESCO, postings per group |
+| `GET /skills/top?label=Skill&group=...&n=20` | Most requested ESCO skills with share of postings |
+| `GET /skills/search?q=python` | ESCO skills matching a word |
+| `GET /skills/{esco_label}` | How postings word a skill, and which postings ask for it |
+| `POST /extract` | Skill and Knowledge phrases in any text (dictionary baseline, live) |
+
 - **BERT training** runs on Google Colab: upload `notebooks/train_bert_colab.ipynb` and choose a T4 GPU runtime.
 - **USAJOBS collection** needs a free API key in a local `.env` file (see `.env.example`), then `python scripts/collect_usajobs.py` and `python scripts/clean_usajobs.py`.
 - Step-by-step setup for team members: [START_HERE.md](START_HERE.md).
@@ -118,7 +134,7 @@ SkillLens/
 ├── reports/          results and progress reports
 ├── configs/          experiment configuration files
 ├── annotations/      annotation guidelines and gold labels
-├── dashboard/        Streamlit app (Sprint 4)
+├── dashboard/        Streamlit dashboard (app.py)
 └── data/             local data only (git-ignored)
 ```
 
