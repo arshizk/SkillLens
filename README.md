@@ -8,7 +8,7 @@ Data Science Capstone Project · Winter 2026/2027
 
 ![tests](https://github.com/arshizk/SkillLens/actions/workflows/tests.yml/badge.svg)
 
-> **Status:** core MVP working (Sprint 3, 28 Nov 2026). JobSpanBERT extracts skills from 431 live USAJOBS postings, links them to ESCO, and produces a skill-demand report. Next (Sprint 4): LLM comparison, own labelled postings, API and dashboard.
+> **Status:** v0.2, Sprint 4 complete (4 Dec 2026). Four approaches compared on SkillSpan test and on our own 200 labelled USAJOBS sentences; JobSpanBERT extracts skills from 553 USAJOBS postings, linked to ESCO, served through a REST API and a Streamlit dashboard. Next: final report.
 
 ## What this project does
 
@@ -49,27 +49,45 @@ Only real, publicly available data is used. No Kaggle or synthetic datasets. Dat
 | --- | --- | --- |
 | 0 | Oct 2026 | Proposal approved, repository and project plan set up |
 | 1–2 | 26 Oct – 22 Nov | SkillSpan download and exploration ([report](reports/eda_skillspan.md)), span-level evaluation (strict and partial F1), dictionary baseline B0 ([results](reports/baseline_dev.md)), unit tests |
-| 3 | 23 Nov – 6 Dec | BERT and JobSpanBERT fine-tuned on Colab ([B1](reports/results_bert-base-cased_dev.json), [M1](reports/results_jobspanbert-base-cased_dev.json)); USAJOBS collector and cleaner ([summary](reports/usajobs_summary.md)); JobSpanBERT run on all USAJOBS postings with ESCO linking and the first [skill-demand report](reports/skill_demand.md) (core MVP) |
+| 3 | 23 Nov – 6 Dec | BERT and JobSpanBERT fine-tuned on Colab ([B1](reports/results_bert-base-cased_dev.json), [M1](reports/results_jobspanbert-base-cased_dev.json)); USAJOBS collector and cleaner ([summary](reports/usajobs_summary.md)); JobSpanBERT run on all USAJOBS postings with ESCO linking and the first [skill-demand report](reports/skill_demand.md) (core MVP, tag `v0.1-mvp`) |
+| 4 | 1 – 4 Dec (planned 7 – 20 Dec) | SQLite store, REST API and Streamlit dashboard; few-shot LLM M2 ([dev](reports/results_qwen2.5-3b-instruct_fewshot_dev.json)); own USAJOBS test set of 200 sentences ([guidelines](annotations/GUIDELINES.md)); final evaluation of all models ([results](reports/results_final.json), tag `v0.2`) |
 
-## Current results (SkillSpan dev set)
+## Final results
+
+Strict and partial span F1, overall. Each model is scored once on two test sets that nothing was tuned on: **SkillSpan test** (3,569 sentences) and **our USAJOBS set** (200 sentences from 20 US federal postings, labelled by AZK, 95% bootstrap intervals). Code: [`notebooks/final_evaluation_colab.ipynb`](notebooks/final_evaluation_colab.ipynb).
+
+| Model | SkillSpan test: strict | SkillSpan test: partial | USAJOBS: strict [95% CI] | USAJOBS: partial [95% CI] | Time for 3,569 sentences (T4) |
+| --- | --- | --- | --- | --- | --- |
+| B0 Dictionary | 0.372 | 0.466 | 0.107 [0.06–0.16] | 0.246 [0.18–0.31] | < 1 s |
+| B1 bert-base-cased | 0.549 | 0.756 | **0.368** [0.30–0.43] | 0.643 [0.59–0.69] | 34 s |
+| **M1 JobSpanBERT** | **0.561** | **0.765** | 0.362 [0.29–0.43] | **0.645** [0.59–0.69] | 34 s |
+| M2 Qwen2.5-3B-Instruct, few-shot | 0.356 | 0.470 | 0.303 [0.24–0.36] | 0.465 [0.41–0.52] | 992 s |
+
+- **RQ1:** fine-tuned encoders are clearly the most accurate; JobSpanBERT is best on SkillSpan test.
+- **RQ2:** all models lose accuracy on US federal postings (JobSpanBERT 0.561 → 0.362 strict). Partial F1 drops much less (0.765 → 0.645): models usually find the skill but not its exact boundaries; our skill spans are longer (8.8 tokens vs 4.4 in SkillSpan). JobSpanBERT's lead over BERT disappears on this data.
+- **RQ3:** the few-shot LLM changes least between the two test sets but stays well below the fine-tuned encoders, is about 29× slower, and invented 320 phrases that are not in the sentences.
+- Limitations: one training run per encoder (seed 42); one annotator for the USAJOBS set (no agreement score).
+
+### Model selection on SkillSpan dev
 
 | Model | Strict F1: Skill | Strict F1: Knowledge | Strict F1: overall | Partial F1: overall |
 | --- | --- | --- | --- | --- |
 | B0 Dictionary baseline | 0.149 | 0.412 | **0.308** | 0.418 |
 | B1 bert-base-cased | 0.481 | 0.579 | 0.531 | 0.735 |
 | **M1 JobSpanBERT** | **0.520** | **0.588** | **0.554** | **0.757** |
+| M2 Qwen2.5-3B few-shot | 0.295 | 0.337 | 0.325 | 0.435 |
 
 Single run each (seed 42, 3 epochs). JobSpanBERT, pre-trained on job postings, is best and is used for the USAJOBS extraction.
 
 The dictionary finds short knowledge terms ("python", "docker") reasonably well but finds under 10% of skills. Skills are longer (4.4 tokens on average vs 1.8 for knowledge) and phrased differently each time. This is the gap the fine-tuned encoders have to close.
 
-## First skill-demand results (USAJOBS, 24 Nov 2026)
+## Skill demand in US federal postings (USAJOBS, 24 and 30 Nov 2026)
 
 ![Most requested ESCO skills](reports/skill_demand_top.png)
 
-- 431 postings, 28,883 extracted phrases. Before linking, 4,351 phrases in 49 standard template sentences (repeated in at least 5% of postings) are removed.
-- **Data & analytics roles (45 postings):** statistics 89%, mathematics 82%, computer science 49%, data science 36%, machine learning 27%.
-- **IT Management roles (364 postings):** computer technology 52%, cyber security 37%, then planning, troubleshooting, customer service and risk management.
+- 553 postings from two snapshots, 36,618 extracted phrases. Before linking, 6,022 phrases in 45 standard template sentences (repeated in at least 5% of postings) are removed.
+- **Data & analytics roles (54 postings):** statistics 87%, mathematics 80%, computer science 50%, data science 37%, operations research 33%, machine learning 30%.
+- **IT Management roles (471 postings):** computer technology 57%, cyber security 28%, then customer service, knowledge management and problem solving (each about 16%).
 - Full tables with 95% bootstrap intervals: [reports/skill_demand.md](reports/skill_demand.md).
 
 **ESCO linking quality** (first manual check of 100 random links each, [v1](annotations/linking_check_v1.csv), [v2](annotations/linking_check.csv)):
