@@ -10,11 +10,14 @@ GPU in Colab, and its output is what the demand endpoints serve.
 from __future__ import annotations
 
 import os
+import time
+from collections import defaultdict, deque
 from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from . import store
@@ -26,6 +29,28 @@ LABELS = ("Skill", "Knowledge")
 
 app = FastAPI(title="SkillLens API", version="0.2.0",
               description="Skills extracted from US federal data and IT job postings, linked to ESCO.")
+
+
+# ---- rate limit: at most SKILLLENS_RATE_LIMIT requests per client per minute (0 = off) ----
+_hits: dict[str, deque] = defaultdict(deque)
+
+
+def rate_limit() -> int:
+    return int(os.environ.get("SKILLLENS_RATE_LIMIT", "60"))
+
+
+@app.middleware("http")
+async def limit_requests(request: Request, call_next):
+    limit = rate_limit()
+    if limit > 0 and request.url.path != "/health":
+        now, hits = time.monotonic(), _hits[request.client.host if request.client else "unknown"]
+        while hits and now - hits[0] > 60:
+            hits.popleft()
+        if len(hits) >= limit:
+            return JSONResponse({"detail": f"Too many requests: limit is {limit} per minute"}, status_code=429,
+                                headers={"Retry-After": "60"})
+        hits.append(now)
+    return await call_next(request)
 
 
 def db_path() -> Path:

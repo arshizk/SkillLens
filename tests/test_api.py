@@ -18,6 +18,7 @@ def client(tmp_path, monkeypatch):
     store.build(con, json.loads(json.dumps(POSTINGS)), tau=0.75)
     con.close()
     monkeypatch.setenv("SKILLLENS_DB", str(db))
+    monkeypatch.setenv("SKILLLENS_RATE_LIMIT", "0")
     return TestClient(api.app)
 
 

@@ -1,0 +1,33 @@
+{
+ "python": "3.12.10",
+ "results": [
+  {
+   "endpoint": "POST /extract (one sentence)",
+   "requests": 200,
+   "median_ms": 6.0,
+   "p95_ms": 7.3,
+   "max_ms": 23.1
+  },
+  {
+   "endpoint": "POST /extract (10 sentences)",
+   "requests": 200,
+   "median_ms": 6.9,
+   "p95_ms": 11.8,
+   "max_ms": 23.1
+  },
+  {
+   "endpoint": "GET /skills/top",
+   "requests": 200,
+   "median_ms": 88.5,
+   "p95_ms": 104.7,
+   "max_ms": 524.2
+  },
+  {
+   "endpoint": "GET /skills/search",
+   "requests": 200,
+   "median_ms": 13.8,
+   "p95_ms": 23.4,
+   "max_ms": 70.8
+  }
+ ]
+}
