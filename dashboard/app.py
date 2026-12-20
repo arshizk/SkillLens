@@ -43,7 +43,13 @@ def query(fn_name: str, *args):
 def baseline():
     from skilllens.data import load_skillspan
     from skilllens.extract.dictionary import DictionaryExtractor
-    return DictionaryExtractor(min_precision=0.2).fit(load_skillspan("train"))
+    train = ROOT / "data" / "raw" / "skillspan" / "train.json"
+    if not train.exists():  # online demo: fetch the public training split once
+        import urllib.request
+        train.parent.mkdir(parents=True, exist_ok=True)
+        urllib.request.urlretrieve(
+            "https://raw.githubusercontent.com/kris927b/SkillSpan/main/data/json/train.json", train)
+    return DictionaryExtractor(min_precision=0.2).fit(load_skillspan("train", train.parent))
 
 
 def bars(rows: list[dict], highlight: str | None = None, height: int = 420):
@@ -166,5 +172,5 @@ with tab4:
             st.markdown(f"<div class='readout'>{highlight_html(tokens, spans)}</div>", unsafe_allow_html=True)
             st.caption(f"{sum(s.label == 'Skill' for s in spans)} skills (blue) · "
                        f"{sum(s.label == 'Knowledge' for s in spans)} knowledge (orange)")
-        except FileNotFoundError:
-            st.error("SkillSpan not found: run `python scripts/download_skillspan.py` first.")
+        except OSError:
+            st.error("Could not load SkillSpan: run `python scripts/download_skillspan.py` first.")

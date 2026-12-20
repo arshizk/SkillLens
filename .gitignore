@@ -1,6 +1,8 @@
 # data and secrets never go to GitHub
 data/*
 !data/.gitkeep
+# the demo database is public USAJOBS data and is needed by the online dashboard
+!data/skilllens.sqlite
 .env
 # Python
 __pycache__/
