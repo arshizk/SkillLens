@@ -137,6 +137,17 @@ uvicorn skilllens.api:app --app-dir src --reload   # API, interactive docs at ht
 | `GET /skills/{esco_label}` | How postings word a skill, and which postings ask for it |
 | `POST /extract` | Skill and Knowledge phrases in any text (dictionary baseline, live) |
 
+**Docker** (dashboard only, needs `data/skilllens.sqlite`):
+
+```bash
+docker build -t skilllens .
+docker run -p 8501:8501 skilllens      # http://localhost:8501
+```
+
+**Online demo** on Hugging Face Spaces: the files in [`deploy/huggingface/`](deploy/huggingface/) build the dashboard from a tagged version of this repository plus the database.
+
+**Quality checks:** `python -m pytest --cov=skilllens` (coverage, at least 80% enforced in GitHub Actions), `python scripts/load_test.py` (response times), `python scripts/error_analysis.py` (error types and paired bootstrap tests), `python -m pip_audit -r requirements.txt` (known vulnerabilities).
+
 - **BERT training** runs on Google Colab: upload `notebooks/train_bert_colab.ipynb` and choose a T4 GPU runtime.
 - **USAJOBS collection** needs a free API key in a local `.env` file (see `.env.example`), then `python scripts/collect_usajobs.py` and `python scripts/clean_usajobs.py`.
 - Step-by-step setup for team members: [START_HERE.md](START_HERE.md).

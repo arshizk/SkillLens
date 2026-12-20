@@ -1,0 +1,13 @@
+# only what the image needs; the sqlite database is copied explicitly
+.git
+.github
+.env
+**/__pycache__
+.pytest_cache
+.coverage
+notebooks
+annotations
+reports
+data/raw
+data/processed
+data/*.jsonl
