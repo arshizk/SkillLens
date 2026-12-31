@@ -8,7 +8,9 @@ Data Science Capstone Project · Winter 2026/2027
 
 ![tests](https://github.com/arshizk/SkillLens/actions/workflows/tests.yml/badge.svg)
 
-> **Status:** v0.2, Sprint 4 complete (4 Dec 2026). Four approaches compared on SkillSpan test and on our own 200 labelled USAJOBS sentences; JobSpanBERT extracts skills from 553 USAJOBS postings, linked to ESCO, served through a REST API and a Streamlit dashboard. Next: final report.
+> **Live demo:** [skilllens-arshi.streamlit.app](https://skilllens-arshi.streamlit.app)
+>
+> **Status:** v0.3, technical work complete (20 Dec 2026). Four approaches compared on SkillSpan test and on our own 200 labelled USAJOBS sentences, with paired significance tests and an error analysis; JobSpanBERT extracts skills from 553 USAJOBS postings, linked to ESCO, served through a tested REST API and a live Streamlit dashboard. Next: final report (due 4 Jan 2027).
 
 ## What this project does
 
@@ -39,7 +41,6 @@ Only real, publicly available data is used. No Kaggle or synthetic datasets. Dat
 | Dataset | Source | Use |
 | --- | --- | --- |
 | SkillSpan | Zhang et al., NAACL 2022 | Training and testing (expert-annotated) |
-| Green et al. corpus | Green, Maynard & Lin, LREC 2022 | Second test set |
 | ESCO v1.2 | European Commission | Skill taxonomy for linking |
 | USAJOBS API | U.S. Office of Personnel Management | Current real postings: new test set, skill-demand analytics and demo |
 
@@ -51,21 +52,22 @@ Only real, publicly available data is used. No Kaggle or synthetic datasets. Dat
 | 1–2 | 26 Oct – 22 Nov | SkillSpan download and exploration ([report](reports/eda_skillspan.md)), span-level evaluation (strict and partial F1), dictionary baseline B0 ([results](reports/baseline_dev.md)), unit tests |
 | 3 | 23 Nov – 6 Dec | BERT and JobSpanBERT fine-tuned on Colab ([B1](reports/results_bert-base-cased_dev.json), [M1](reports/results_jobspanbert-base-cased_dev.json)); USAJOBS collector and cleaner ([summary](reports/usajobs_summary.md)); JobSpanBERT run on all USAJOBS postings with ESCO linking and the first [skill-demand report](reports/skill_demand.md) (core MVP, tag `v0.1-mvp`) |
 | 4 | 1 – 4 Dec (planned 7 – 20 Dec) | SQLite store, REST API and Streamlit dashboard; few-shot LLM M2 ([dev](reports/results_qwen2.5-3b-instruct_fewshot_dev.json)); own USAJOBS test set of 200 sentences ([guidelines](annotations/GUIDELINES.md)); final evaluation of all models ([results](reports/results_final.json), tag `v0.2`) |
+| 4 (cont.) | 11 – 20 Dec | Final run with saved predictions; [error analysis and paired bootstrap tests](reports/error_analysis.md); end-to-end test, 97% coverage, [load test](reports/load_test.json), rate limit, pip-audit; Dockerfile; live demo on Streamlit Community Cloud (tag `v0.3`) |
 
 ## Final results
 
-Strict and partial span F1, overall. Each model is scored once on two test sets that nothing was tuned on: **SkillSpan test** (3,569 sentences) and **our USAJOBS set** (200 sentences from 20 US federal postings, labelled by AZK, 95% bootstrap intervals). Code: [`notebooks/final_evaluation_colab.ipynb`](notebooks/final_evaluation_colab.ipynb).
+Strict and partial span F1, overall. Each model is scored once on two test sets that nothing was tuned on: **SkillSpan test** (3,569 sentences) and **our USAJOBS set** (200 sentences from 20 US federal postings, labelled by AZK, 95% bootstrap intervals). Code: [`notebooks/final_evaluation_colab.ipynb`](notebooks/final_evaluation_colab.ipynb); one run per model, seed 42, Tesla T4, commit `f7c6928`.
 
 | Model | SkillSpan test: strict | SkillSpan test: partial | USAJOBS: strict [95% CI] | USAJOBS: partial [95% CI] | Time for 3,569 sentences (T4) |
 | --- | --- | --- | --- | --- | --- |
 | B0 Dictionary | 0.372 | 0.466 | 0.107 [0.06–0.16] | 0.246 [0.18–0.31] | < 1 s |
-| B1 bert-base-cased | 0.549 | 0.756 | **0.368** [0.30–0.43] | 0.643 [0.59–0.69] | 34 s |
-| **M1 JobSpanBERT** | **0.561** | **0.765** | 0.362 [0.29–0.43] | **0.645** [0.59–0.69] | 34 s |
-| M2 Qwen2.5-3B-Instruct, few-shot | 0.356 | 0.470 | 0.303 [0.24–0.36] | 0.465 [0.41–0.52] | 992 s |
+| B1 bert-base-cased | 0.549 | 0.758 | 0.372 [0.30–0.43] | **0.649** [0.60–0.70] | 32 s |
+| **M1 JobSpanBERT** | **0.569** | **0.766** | **0.374** [0.30–0.44] | **0.649** [0.60–0.69] | 32 s |
+| M2 Qwen2.5-3B-Instruct, few-shot | 0.356 | 0.470 | 0.303 [0.24–0.36] | 0.465 [0.41–0.52] | 928 s |
 
-- **RQ1:** fine-tuned encoders are clearly the most accurate; JobSpanBERT is best on SkillSpan test.
-- **RQ2:** all models lose accuracy on US federal postings (JobSpanBERT 0.561 → 0.362 strict). Partial F1 drops much less (0.765 → 0.645): models usually find the skill but not its exact boundaries; our skill spans are longer (8.8 tokens vs 4.4 in SkillSpan). JobSpanBERT's lead over BERT disappears on this data.
-- **RQ3:** the few-shot LLM changes least between the two test sets but stays well below the fine-tuned encoders, is about 29× slower, and invented 320 phrases that are not in the sentences.
+- **RQ1:** fine-tuned encoders are clearly the most accurate (all differences to the LLM and the dictionary significant, paired bootstrap, p ≤ 0.033). JobSpanBERT beats BERT on SkillSpan test by 0.020 strict F1 (p = 0.042).
+- **RQ2:** all models lose accuracy on US federal postings (JobSpanBERT 0.569 → 0.374 strict). Partial F1 drops much less (0.766 → 0.649): models usually find the skill but not its exact boundaries. Boundary errors rise from 25% to 35% of gold spans, mostly predictions that stop too early (77 of 103); our skill spans are longer (8.8 tokens vs 4.4 in SkillSpan). JobSpanBERT and BERT are equal on this data (+0.002, p = 0.95). Details: [`reports/error_analysis.md`](reports/error_analysis.md).
+- **RQ3:** the few-shot LLM changes least between the two test sets but stays well below the fine-tuned encoders, is about 29× slower, and produced 1,749 phrases on SkillSpan test that overlap no gold span (320 not found in the sentence at all).
 - Limitations: one training run per encoder (seed 42); one annotator for the USAJOBS set (no agreement score).
 
 ### Model selection on SkillSpan dev
